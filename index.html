@@ -37,7 +37,7 @@ body:not(.inside) header,body:not(.inside) article>:not(#frame),body:not(.inside
 .star-glow,.lamp-glow{translate:-50% -50%;border-radius:50%;mix-blend-mode:screen;animation:light-flicker var(--period) var(--offset) ease-in-out infinite alternate}
 .star-glow{width:2.2%;aspect-ratio:1;background:radial-gradient(circle,#fff7d9 2%,#ffe9b282 19%,transparent 68%)}
 .star-glow:first-child{width:13%;background:radial-gradient(circle,#fff2ca9e, #ffc47748 29%,transparent 70%)}
-.lamp-glow{width:9%;aspect-ratio:1;background:radial-gradient(ellipse,#fff8d5ed,#ffba62a6 30%,#ff9e382e 52%,transparent 72%);animation:lantern-flicker calc(var(--period)*.62) calc(-1*var(--offset)) ease-in-out infinite}
+.lamp-glow{width:9%;aspect-ratio:1;background:radial-gradient(ellipse,#fff8d5ed,#ffba62a6 30%,#ff9e382e 52%,transparent 72%);animation:lantern-flicker calc(var(--period)*1.24) calc(-1*var(--offset)) ease-in-out infinite}
 #days .small-engraving svg{height:clamp(10px,1.5dvh,15px)}
 @keyframes lantern-flicker{0%,100%{opacity:.78;scale:1}16%{opacity:.34;scale:.84}31%{opacity:1;scale:1.18}43%{opacity:.56;scale:.92}59%{opacity:.92;scale:1.12}78%{opacity:.4;scale:.87}90%{opacity:.86;scale:1.06}}
 .shooting-star{width:9%;height:1.5px;border-radius:60%;background:linear-gradient(90deg,#fff7d2,#ffedd796 22%,transparent);box-shadow:-3px 0 7px #ffe7b08c;opacity:0;animation:shoot 9s linear infinite}
@@ -56,7 +56,7 @@ body:not(.inside) header,body:not(.inside) article>:not(#frame),body:not(.inside
 #daily-bvb summary { cursor:pointer; font-weight:700; min-height:32px; }
 #daily-bvb h3 { margin-top:8px }
 #daily-bvb a { color:inherit; }
-</style><main><header><b>✦ Adventsatelier</b><small>WINTER 2026</small><select id="world" aria-label="Kalender wählen"></select></header><article><small id="tag"></small><h1 id="title"></h1><p id="intro"></p><div id="frame"><div id="stage"><div id="scene"><canvas id="art" width="800" height="360" aria-label="Illustrierte Winterwelt"></canvas></div><div class="night" aria-hidden="true"></div><div class="grid" id="days"></div></div></div><button id="back">Zurück zum Kalender</button><div id="panel" tabindex="-1"></div><div id="actions"></div><p id="msg" role="status"></p><aside id="daily-saying" aria-labelledby="daily-saying-title" hidden><h2 id="daily-saying-title">Tagesspruch</h2></aside></article><div class="row"><h2>Dezember</h2></div><footer><button id="music">♫ Musik einschalten</button> <span id="saved"></span></footer><label class="calendar-test"><input type="checkbox" id="test"> Testmodus</label></main><script src="./tagesspruch.js"></script><script>
+</style><link rel="stylesheet" href="weihnachten.css"><main><header><b>✦ Adventsatelier</b><small>WINTER 2026</small><select id="world" aria-label="Kalender wählen"></select></header><article><small id="tag"></small><h1 id="title"></h1><p id="intro"></p><div id="frame"><div id="stage"><div id="scene"><canvas id="art" width="800" height="360" aria-label="Illustrierte Winterwelt"></canvas></div><div class="night" aria-hidden="true"></div><div class="grid" id="days"></div></div></div><button id="back">Zurück zum Kalender</button><div id="panel" tabindex="-1"></div><div id="actions"></div><p id="msg" role="status"></p><aside id="daily-saying" aria-labelledby="daily-saying-title" hidden><h2 id="daily-saying-title">Tagesspruch</h2></aside></article><div class="row"><h2>Dezember</h2></div><footer><button id="music">♫ Musik einschalten</button> <span id="saved"></span></footer><label class="calendar-test"><input type="checkbox" id="test"> Testmodus</label></main><script src="./tagesspruch.js"></script><script>
 const worlds=[
 null,
 ['Christel','Das große Weihnachtsabenteuer','POSTAMT FÜR UMWEGE','Ein Nachtzug sammelt Wünsche ein, die jemand jahrelang auf später verschoben hat. Christel übernimmt kurzerhand die Reiseleitung.','Ein Fahrschein für einen Umweg','Auf Christels Küchentisch steht eine winzige Schaffnermütze. Darunter niest jemand. „Ihre Fahrkarte, bitte!“ Christel hebt die Mütze an. Eine Maus hält ihr zwei Billette hin.','Speisewagen wählen','Lokführerin besuchen','Im Speisewagen gewinnt Christel beim Teelöffelpoker einen Messinglöffel.','Die Lokführerin leiht Christel ihre Pfeife. „Einmal pfeifen heißt: Ich entscheide!“','Christel schlägt den Löffel gegen ihr Glas. Als alle zuhören, bestellt sie den ersten Halt direkt vor Sebastians Küche.','Christel pfeift. Der Zug hält vor Sebastians Küche. Emilia starrt aus dem Fenster. „Oma, fährst du den?“'],
@@ -181,6 +181,6 @@ function light(kind,x,y,index){
   night.append(glow);
 }
 [[566,146],[682,78],[731,148],[629,213],[475,103],[410,63],[604,61],[782,75],[688,220],[745,199],[501,201],[361,103]].forEach(([x,y],i)=>light('star-glow',x,y,i));
-[[216,382],[447,736],[82,1300],[411,538],[488,555],[824,581]].forEach(([x,y],i)=>light('lamp-glow',x,y,i));
+[[216,382],[447,736],[82,1300]].forEach(([x,y],i)=>light('lamp-glow',x,y,i));
 [[708,58],[749,102],[661,76]].forEach(([x,y],i)=>light('shooting-star',x,y,i));
 </script></html>
