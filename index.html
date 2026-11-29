@@ -56,7 +56,7 @@ body:not(.inside) header,body:not(.inside) article>:not(#frame),body:not(.inside
 #daily-bvb summary { cursor:pointer; font-weight:700; min-height:32px; }
 #daily-bvb h3 { margin-top:8px }
 #daily-bvb a { color:inherit; }
-</style><link rel="stylesheet" href="weihnachten.css"><main><header><b>✦ Adventsatelier</b><small>WINTER 2026</small><select id="world" aria-label="Kalender wählen"></select></header><article><small id="tag"></small><h1 id="title"></h1><p id="intro"></p><div id="frame"><div id="stage"><div id="scene"><canvas id="art" width="800" height="360" aria-label="Illustrierte Winterwelt"></canvas></div><div class="night" aria-hidden="true"></div><div class="grid" id="days"></div></div></div><button id="back">Zurück zum Kalender</button><div id="panel" tabindex="-1"></div><div id="actions"></div><p id="msg" role="status"></p><aside id="daily-saying" aria-labelledby="daily-saying-title" hidden><h2 id="daily-saying-title">Tagesspruch</h2></aside></article><div class="row"><h2>Dezember</h2></div><footer><button id="music">♫ Musik einschalten</button> <span id="saved"></span></footer><label class="calendar-test"><input type="checkbox" id="test"> Testmodus</label></main><script src="./tagesspruch.js"></script><script>
+</style><link rel="stylesheet" href="weihnachten.css"><main><header><b>✦ Adventsatelier</b><small>WINTER 2026</small><select id="world" aria-label="Kalender wählen"></select></header><article><small id="tag"></small><h1 id="title"></h1><p id="intro"></p><div id="frame"><div id="stage"><div id="scene"><canvas id="art" width="800" height="360" aria-label="Illustrierte Winterwelt"></canvas></div><div class="night" aria-hidden="true"></div><div class="grid" id="days"></div></div></div><button id="back">Zurück zum Kalender</button><div id="panel" tabindex="-1"></div><div id="actions"></div><p id="msg" role="status"></p><aside id="daily-saying" aria-labelledby="daily-saying-title" hidden><h2 id="daily-saying-title">Tagesspruch</h2></aside></article><div class="row"><h2>Dezember</h2></div><footer><button id="music">♫ Musik einschalten</button> <span id="saved"></span></footer><label class="calendar-test"><input type="checkbox" id="test"> Testmodus</label></main><script src="./tuerchen-advent.js"></script><script src="./tagesspruch.js"></script><script>
 const worlds=[
 null,
 ['Christel','Das große Weihnachtsabenteuer','POSTAMT FÜR UMWEGE','Ein Nachtzug sammelt Wünsche ein, die jemand jahrelang auf später verschoben hat. Christel übernimmt kurzerhand die Reiseleitung.','Ein Fahrschein für einen Umweg','Auf Christels Küchentisch steht eine winzige Schaffnermütze. Darunter niest jemand. „Ihre Fahrkarte, bitte!“ Christel hebt die Mütze an. Eine Maus hält ihr zwei Billette hin.','Speisewagen wählen','Lokführerin besuchen','Im Speisewagen gewinnt Christel beim Teelöffelpoker einen Messinglöffel.','Die Lokführerin leiht Christel ihre Pfeife. „Einmal pfeifen heißt: Ich entscheide!“','Christel schlägt den Löffel gegen ihr Glas. Als alle zuhören, bestellt sie den ersten Halt direkt vor Sebastians Küche.','Christel pfeift. Der Zug hält vor Sebastians Küche. Emilia starrt aus dem Fenster. „Oma, fährst du den?“'],
@@ -100,10 +100,10 @@ async function openDoor(number=1){
     opening=false;
     door.classList.remove('opening');
   }
-  document.body.classList.add('inside');
+  document.body.classList.add('inside');if(!$('test').checked && new Date()<new Date(2026,11,number)){clear();panel('Benimm dich','Dieses Türchen öffnet sich am '+number+'. Dezember.');santaWarning($('panel'));showDailySaying();window.scrollTo(0,0);return;}
   if(number===1) start(); else {clear();panel(number+'. Dezember','');}
   window.scrollTo(0,0);
-  showDailySaying(number);$('panel').focus({preventScroll:true});
+  addChristmasStory(number);showDailySaying(number);$('panel').focus({preventScroll:true});
 }
 async function returnToCalendar(){
   if(opening)return;
@@ -153,7 +153,7 @@ function grid(){
   dayGrid.replaceChildren();
   stones.forEach(([x,y,angle],index)=>{
     const day=index+1,button=document.createElement('button'),leaf=document.createElement('span');
-    button.disabled=!$('test').checked && new Date()<new Date(2026,11,day);
+    
     button.setAttribute('aria-label','Türchen '+day);
     button.style.cssText='left:'+x/971*100+'%;top:'+y/1619*100+'%;--angle:'+angle+'deg;--crop:'+(x-55)/861*100+'% '+(y-34)/1551*100+'%';
     leaf.className='leaf';
